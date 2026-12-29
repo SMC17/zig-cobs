@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "zig-cobs",
-  "visibility": "private",
+  "visibility": "public",
   "systems": [
     "Darwin",
     "Linux"
