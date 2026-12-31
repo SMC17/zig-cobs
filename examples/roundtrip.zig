@@ -13,7 +13,7 @@ pub fn main() !void {
 
     // Size the destination buffer using the worst-case formula.
     var encoded: [cobs.maxEncodedLength(payload.len) + 1]u8 = undefined;
-    const enc_len = try cobs.encode(payload, encoded[0..encoded.len - 1]);
+    const enc_len = try cobs.encode(payload, encoded[0 .. encoded.len - 1]);
 
     // Append the 0x00 frame delimiter (the encoded bytes are zero-free, so
     // the delimiter is unambiguous on the wire).

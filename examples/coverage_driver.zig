@@ -28,11 +28,19 @@ pub fn main() !void {
     try roundTrip(&[_]u8{0});
     try roundTrip(&[_]u8{0x55});
     try roundTrip(&[_]u8{ 0x01, 0x02, 0x03 });
-    try roundTrip(&([_]u8{0xAB} ** 100));
-    try roundTrip(&([_]u8{0xCD} ** 253));
-    try roundTrip(&([_]u8{0xEF} ** 254));
-    try roundTrip(&([_]u8{0x77} ** 255));
-    try roundTrip(&([_]u8{0x12} ** 512));
+    // Repeated-byte payloads across the length classes that hit the
+    // overhead-byte boundaries. `@splat` builds the same buffers as the
+    // `[_]u8{v} ** n` array-repeat operator, which Zig 0.17 removed.
+    inline for (.{
+        .{ 100, 0xAB },
+        .{ 253, 0xCD },
+        .{ 254, 0xEF },
+        .{ 255, 0x77 },
+        .{ 512, 0x12 },
+    }) |case| {
+        const buf: [case[0]]u8 = @splat(case[1]);
+        try roundTrip(&buf);
+    }
     // A deterministic pseudo-random payload to exercise the run-length
     // overhead-byte logic across many size classes.
     var prng = std.Random.DefaultPrng.init(0xDEADBEEF);
