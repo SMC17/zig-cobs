@@ -46,4 +46,4 @@ Bug reports should include:
 ## License
 
 By contributing, you agree your contribution is licensed under the same
-MIT license as the rest of the project.
+Apache-2.0 license as the rest of the project.

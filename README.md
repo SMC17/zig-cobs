@@ -2,7 +2,7 @@
 
 **[Status](STATUS.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Issues](https://github.com/SMC17/zig-cobs/issues) · [Public roadmap](https://github.com/users/SMC17/projects/16)**
 
-Try the [self-contained task](docs/SELF_SERVE.md): `zig build example-quickstart`.
+Try the [self-contained task](docs/SELF_SERVE.md): `zig build example-quickstart` (prints `encoded 12 bytes`).
 
 [![CI](https://github.com/SMC17/zig-cobs/actions/workflows/ci.yml/badge.svg)](https://github.com/SMC17/zig-cobs/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/SMC17/zig-cobs?display_name=tag&sort=semver)](https://github.com/SMC17/zig-cobs/releases) [![License](https://img.shields.io/github/license/SMC17/zig-cobs)](LICENSE)
 
@@ -34,8 +34,9 @@ breaking changes will be v2.0.
   (48/48 lines, kcov against a dedicated coverage-driver executable that
   exercises every public function and every error path; reproducible
   via `bash tools/coverage.sh`).
-- `benchmarked` — `zig build bench` runs three p50/p95/p99 throughput
-  benches in ReleaseFast.
+- `benchmarked` — `zig build bench` runs three throughput benches in
+  ReleaseFast (single run, `ns/op` + `MB/s`); `bash tools/bench-statistical.sh`
+  repeats each row and reports p50/p95/p99 + IQR.
 - `hardware-verified` — Linux x86_64 + Linux aarch64 + macOS Apple Silicon
   native runners on every push.
 
@@ -54,17 +55,25 @@ CI covers Linux x86_64, Linux aarch64, and macOS arm64 (native runners), plus
 cross-compile sanity checks for `aarch64-linux-gnu`, `aarch64-macos`,
 `x86_64-linux-gnu`, and `x86_64-macos` from the x86_64 host.
 
-Minimum Zig version: `0.16.0`.
+Zig: built and tested on `0.16.0` and `0.17.1` (minimum `0.16.0`). The build
+script and the tests avoid `b.args` and the `**` array-repeat operator, which
+Zig 0.17 removed, so the same source builds on both.
 
 ## Install
 
-Add `zig-cobs` to your `build.zig.zon` dependencies:
+Pin the current release and let Zig write the hash for you:
+
+```sh
+zig fetch --save https://github.com/SMC17/zig-cobs/archive/refs/tags/v1.2.0.tar.gz
+```
+
+That writes the dependency into `build.zig.zon`, equivalent to:
 
 ```zig
 .dependencies = .{
     .cobs = .{
-        .url = "https://github.com/SMC17/zig-cobs/archive/refs/tags/v1.0.0.tar.gz",
-        .hash = "...",
+        .url = "https://github.com/SMC17/zig-cobs/archive/refs/tags/v1.2.0.tar.gz",
+        .hash = "cobs-1.2.0-W726pEJXAQAPnYW7bkYYCt7DR53Dt75DuGu9pCv3eGOR",
     },
 },
 ```
@@ -215,7 +224,7 @@ These numbers are on my workstation; bring your own data.
 
 ## License
 
-MIT. See `LICENSE`.
+Apache-2.0. See `LICENSE`.
 
 ## Contributing
 

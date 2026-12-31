@@ -101,7 +101,13 @@ pub fn build(b: *std.Build) void {
         .root_module = fuzz_mod,
     });
     const run_fuzz = b.addRunArtifact(fuzz_exe);
-    if (b.args) |args| run_fuzz.addArgs(args);
+    // Forward `zig build fuzz -- <seed>`. Zig 0.17 replaced `b.args` with
+    // `addPassthruArgs`; only the branch matching the compiler is analyzed.
+    if (comptime @hasField(std.Build, "args")) {
+        if (b.args) |args| run_fuzz.addArgs(args);
+    } else {
+        run_fuzz.addPassthruArgs();
+    }
     run_fuzz.has_side_effects = true;
     const fuzz_step = b.step("fuzz", "Run the full fuzz harness (~120K trials, ReleaseFast)");
     fuzz_step.dependOn(&run_fuzz.step);
