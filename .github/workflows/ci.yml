@@ -40,6 +40,35 @@ jobs:
       - name: Full fuzz (117K trials)
         run: zig build fuzz
 
+  build-and-test-017:
+    name: ubuntu-latest (x86_64, Zig 0.17.1)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Zig 0.17.1
+        uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
+        with:
+          version: "0.17.1"
+
+      - name: zig fmt --check
+        run: zig fmt --check src/ build.zig tests/
+
+      - name: zig build
+        run: zig build
+
+      - name: zig build test
+        run: zig build test --summary all
+
+      - name: README doctest
+        run: zig build doctest
+
+      - name: Full fuzz (117K trials)
+        run: zig build fuzz
+
   cross-compile-sanity:
     name: cross-compile (${{ matrix.target }})
     runs-on: ubuntu-latest

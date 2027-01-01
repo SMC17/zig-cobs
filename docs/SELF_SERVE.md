@@ -2,7 +2,7 @@
 
 Encode and decode a byte frame using the README quickstart.
 
-Use Zig 0.16.0:
+Use Zig 0.16.0 or 0.17.1 (both pass this task):
 
 ```sh
 zig build test -Doptimize=ReleaseSafe --summary all

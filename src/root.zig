@@ -202,7 +202,7 @@ test "roundtrip: ascii string with embedded zeros" {
 }
 
 test "roundtrip: all zeros" {
-    const src = [_]u8{0} ** 32;
+    const src: [32]u8 = @splat(0);
     var enc: [maxEncodedLength(src.len)]u8 = undefined;
     var dec: [src.len]u8 = undefined;
 
@@ -212,7 +212,7 @@ test "roundtrip: all zeros" {
 }
 
 test "roundtrip: all 0xFF" {
-    const src = [_]u8{0xFF} ** 32;
+    const src: [32]u8 = @splat(0xFF);
     var enc: [maxEncodedLength(src.len)]u8 = undefined;
     var dec: [src.len]u8 = undefined;
 

@@ -33,6 +33,27 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### First-run fixes — 2026-12-31
+
+- **Builds on Zig 0.17 as well as 0.16.** `build.zig` no longer reads
+  `b.args` unconditionally (removed in 0.17), and the test / coverage
+  payloads use `@splat` instead of the `**` array-repeat operator
+  (removed in 0.17). `zig build`, `zig build test` (22/22),
+  `zig build doctest` (5/5) and `zig build differential` pass on both
+  0.16.0 and 0.17.1.
+- **README install block fixed.** It pinned `v1.0.0` with a `"..."`
+  hash placeholder that cannot build. It now pins `v1.2.0` with the real
+  package hash and shows the `zig fetch --save` line that generates it.
+- **License statements corrected.** README and CONTRIBUTING said MIT;
+  `LICENSE` is Apache-2.0 (relabelled in `3c6b194`). Both files now say
+  Apache-2.0.
+- **Version and benchmark claims made accurate.** The README states the
+  tested Zig versions instead of implying 0.17 support, and no longer
+  attributes p50/p95/p99 to `zig build bench` (percentiles come from
+  `tools/bench-statistical.sh`).
+- CI: added a Zig 0.17.1 job (build, test, doctest) so the version claim
+  cannot silently regress.
+
 ### Honesty correction — 2026-05-15
 
 Prior `v1.0` / `v1.1` / "production-grade hygiene milestone" framing was
