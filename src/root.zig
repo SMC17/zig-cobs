@@ -87,6 +87,7 @@ pub fn decode(src: []const u8, dst: []u8) Error!usize {
         var i: u8 = 1;
         while (i < code) : (i += 1) {
             if (read_index >= src.len) return Error.InvalidEncoding;
+            if (src[read_index] == 0) return Error.InvalidEncoding;
             if (write_index >= dst.len) return Error.BufferTooSmall;
             dst[write_index] = src[read_index];
             write_index += 1;
@@ -105,6 +106,12 @@ pub fn decode(src: []const u8, dst: []u8) Error!usize {
 // ---- tests ----
 
 const testing = std.testing;
+
+test "decode rejects zero byte inside a block" {
+    var out: [8]u8 = undefined;
+    try testing.expectError(Error.InvalidEncoding, decode(&.{ 0x03, 0x00, 0x42 }, &out));
+    try testing.expectError(Error.InvalidEncoding, decode(&.{ 0x02, 0x00 }, &out));
+}
 
 test "maxEncodedLength bounds" {
     try testing.expectEqual(@as(usize, 1), maxEncodedLength(0));
